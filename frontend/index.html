@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield | AI Scam Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🛡</div>
+                <h2>FraudShield</h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="#analyzer" class="nav-link" data-page="analyzer">
+                    <span>⌕</span> Message Analyzer
+                </a>
+
+                <a href="#history" class="nav-link" data-page="history">
+                    <span>◷</span> Scan History
+                </a>
+
+                <a href="#about" class="nav-link" data-page="about">
+                    <span>ⓘ</span> About Project
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="security-card">
+                    <span>🛡</span>
+                    <h4>Your Safety Matters</h4>
+                    <p>Analyze suspicious messages before taking action.</p>
+                </div>
+                <p class="version">FraudShield v1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">FraudShield / <span id="pageName">Dashboard</span></p>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                </div>
+
+                <div class="backend-status">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="backendStatus">Checking server...</span>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-section">
+                    <div>
+                        <p class="eyebrow">AI-POWERED SECURITY</p>
+                        <h1>Stay Safe. Stay Protected.</h1>
+                        <p>Detect suspicious messages using machine learning.</p>
+                        <button class="primary-btn" data-go="analyzer">
+                            Analyze a Message →
+                        </button>
+                    </div>
+                    <div class="welcome-icon">🛡️</div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Scans</p>
+                        <h2 id="totalScans">0</h2>
+                        <span>Messages analyzed</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Scam Detected</p>
+                        <h2 id="scamCount">0</h2>
+                        <span>Suspicious messages</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Legitimate</p>
+                        <h2 id="legitimateCount">0</h2>
+                        <span>Messages classified</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Average Risk Score</p>
+                        <h2 id="averageRisk">0%</h2>
+                        <span>Across scanned messages</span>
+                    </div>
+
+                </div>
+
+                <!-- Quick Analyzer -->
+                <div class="content-card quick-analyzer">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">MESSAGE SECURITY</p>
+                            <h2>Quick Message Analyzer</h2>
+                            <p>Paste a message to check whether it is legitimate or a scam.</p>
+                        </div>
+                    </div>
+
+                    <form id="analyzerForm">
+                        <textarea
+                            id="messageInput"
+                            placeholder="Paste your suspicious message here..."
+                            maxlength="5000"
+                            required
+                        ></textarea>
+
+                        <div class="analyzer-footer">
+                            <span id="charCount">0 / 5000 characters</span>
+                            <button type="submit" class="primary-btn" id="analyzeBtn">
+                                Analyze Message →
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="resultBox" class="result-box" hidden>
+                        <div class="result-header">
+                            <h3>Analysis Result</h3>
+                            <span id="predictionBadge"></span>
+                        </div>
+
+                        <div class="risk-section">
+                            <div>
+                                <p>Estimated Scam Score</p>
+                                <h2 id="riskScore">0%</h2>
+                            </div>
+                            <div class="risk-bar">
+                                <div id="riskBarFill"></div>
+                            </div>
+                        </div>
+
+                        <div class="explanation">
+                            <h4>Model Explanation</h4>
+                            <p id="resultExplanation"></p>
+                        </div>
+                    </div>
+
+                    <p id="errorMessage" class="error-message" hidden></p>
+                </div>
+
+                <!-- Recent Scans -->
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Recent Scans</h2>
+                            <p>Your recently analyzed messages.</p>
+                        </div>
+                        <button class="text-btn" data-go="history">View All →</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Message</th>
+                                    <th>Prediction</th>
+                                    <th>Risk Score</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentScans">
+                                <tr>
+                                    <td colspan="4">No scans available yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Analyzer Page -->
+            <section class="page" id="analyzer">
+                <div class="content-card">
+                    <p class="eyebrow">AI MESSAGE ANALYSIS</p>
+                    <h2>Message Analyzer</h2>
+                    <p>Enter the complete message you want to analyze.</p>
+
+                    <textarea id="analyzerPageInput"
+                        placeholder="Paste your message here..."
+                        maxlength="5000"></textarea>
+
+                    <button class="primary-btn" id="analyzerPageBtn">
+                        Analyze Message →
+                    </button>
+
+                    <div id="analyzerPageResult" class="result-box" hidden>
+                        <h3 id="analyzerPagePrediction"></h3>
+                        <h2 id="analyzerPageScore"></h2>
+                        <p id="analyzerPageExplanation"></p>
+                    </div>
+
+                    <p id="analyzerPageError" class="error-message" hidden></p>
+                </div>
+            </section>
+
+            <!-- History Page -->
+            <section class="page" id="history">
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">YOUR ACTIVITY</p>
+                            <h2>Scan History</h2>
+                            <p>Review your previously analyzed messages.</p>
+                        </div>
+
+                        <div class="history-actions">
+                            <button class="secondary-btn" id="exportCsvBtn">
+                                Export CSV
+                            </button>
+                            <button class="danger-btn" id="clearHistoryBtn">
+                                Clear History
+                            </button>
+                        </div>
+                    </div>
+
+                    <input type="search" id="historySearch"
+                        placeholder="Search scanned messages...">
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Message</th>
+                                    <th>Prediction</th>
+                                    <th>Risk Score</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allScans">
+                                <tr>
+                                    <td colspan="4">No scan history available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Page -->
+            <section class="page" id="about">
+                <div class="content-card">
+                    <p class="eyebrow">ABOUT FRAUDSHIELD</p>
+                    <h2>AI-Based Scam Detection System</h2>
+
+                    <p>
+                        FraudShield is a machine learning-based application
+                        designed to classify text messages as Scam or Legitimate.
+                    </p>
+
+                    <h3>Technology Used</h3>
+                    <ul class="technology-list">
+                        <li>Python</li>
+                        <li>Machine Learning</li>
+                        <li>TF-IDF Vectorization</li>
+                        <li>Logistic Regression</li>
+                        <li>Flask REST API</li>
+                        <li>HTML, CSS and JavaScript</li>
+                    </ul>
+
+                    <h3>How It Works</h3>
+                    <p>
+                        The user submits a text message. The Flask backend
+                        processes it using the trained machine learning pipeline
+                        and returns a Scam or Legitimate prediction with an
+                        estimated scam score.
+                    </p>
+
+                    <p class="disclaimer">
+                        Disclaimer: FraudShield is an assistance tool.
+                        Its predictions are not a guarantee that a message
+                        is safe or fraudulent.
+                    </p>
+                </div>
+            </section>
+
+            <footer>
+                <p>© 2026 FraudShield | AI-Based Scam Detection System</p>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
